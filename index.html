@@ -214,14 +214,50 @@
 
             <div class="issue-card coming-soon">
                 <div class="thumbnail" id="thumbnail5">Loading...</div>
-                <h2 class="issue-title">Issue 5: Coming Soon</h2>
-                <p>The next chapter in our exploration of liminal spaces...</p>
+                <h2 class="issue-title">Issue 5: Temporal Spaces</h2>
+                <p>Exploring the spaces where time seems to stand still...</p>
             </div>
 
             <div class="issue-card coming-soon">
                 <div class="thumbnail" id="thumbnail6">Loading...</div>
-                <h2 class="issue-title">Issue 6: Coming Soon</h2>
-                <p>Future mysteries await...</p>
+                <h2 class="issue-title">Issue 6: Dream Architecture</h2>
+                <p>Walking through the impossible structures of our dreams...</p>
+            </div>
+
+            <div class="issue-card coming-soon">
+                <div class="thumbnail" id="thumbnail7">Loading...</div>
+                <h2 class="issue-title">Issue 7: Lost Frequencies</h2>
+                <p>Tuning into the static between radio stations...</p>
+            </div>
+
+            <div class="issue-card coming-soon">
+                <div class="thumbnail" id="thumbnail8">Loading...</div>
+                <h2 class="issue-title">Issue 8: Virtual Ruins</h2>
+                <p>Discovering abandoned digital landscapes...</p>
+            </div>
+
+            <div class="issue-card coming-soon">
+                <div class="thumbnail" id="thumbnail9">Loading...</div>
+                <h2 class="issue-title">Issue 9: Midnight Transit</h2>
+                <p>Journeys through empty stations and endless night rides...</p>
+            </div>
+
+            <div class="issue-card coming-soon">
+                <div class="thumbnail" id="thumbnail10">Loading...</div>
+                <h2 class="issue-title">Issue 10: Memory Loops</h2>
+                <p>Exploring the spaces where memories repeat endlessly...</p>
+            </div>
+
+            <div class="issue-card coming-soon">
+                <div class="thumbnail" id="thumbnail11">Loading...</div>
+                <h2 class="issue-title">Issue 11: Digital Decay</h2>
+                <p>Witnessing the erosion of virtual spaces...</p>
+            </div>
+
+            <div class="issue-card coming-soon">
+                <div class="thumbnail" id="thumbnail12">Loading...</div>
+                <h2 class="issue-title">Issue 12: The Void</h2>
+                <p>Peering into the spaces between spaces...</p>
             </div>
         </div>
     </div>
@@ -259,18 +295,23 @@
             }
         }
 
-        // Initialize the thumbnails with AI-generated images
         async function initializeThumbnails() {
             const prompts = [
                 "An abandoned warehouse with broken windows and overgrown vegetation, liminal space style",
                 "A mysterious corridor that seems to stretch infinitely, liminal space aesthetic",
                 "A glitch art representation of a digital waiting room",
                 "An old TV static effect with mysterious shapes emerging",
-                "A foggy train station platform at twilight",
-                "A mysterious doorway leading to nowhere"
+                "A clock frozen in time in an empty room",
+                "Impossible architecture from dreams with twisted staircases",
+                "Static waves and mysterious radio equipment",
+                "Abandoned virtual plaza with digital decay",
+                "Empty subway platform at 3AM",
+                "Recursive hallways with mirrors",
+                "Corrupted digital landscape with glitch effects",
+                "Abstract void space with mysterious geometry"
             ];
 
-            for (let i = 1; i <= 6; i++) {
+            for (let i = 1; i <= 12; i++) {
                 const thumbnail = document.getElementById(`thumbnail${i}`);
                 const imageUrl = await getAIImage(prompts[i-1]);
                 if (imageUrl) {
@@ -279,7 +320,6 @@
             }
         }
 
-        // Initialize hover effects
         document.querySelectorAll('.issue-card').forEach(card => {
             card.addEventListener('mousemove', (e) => {
                 const rect = card.getBoundingClientRect();
@@ -300,7 +340,6 @@
             });
         });
 
-        // Start loading the images
         initializeThumbnails();
     </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
