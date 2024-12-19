@@ -70,7 +70,7 @@
 
     .issues-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(3, 1fr);
         gap: 2rem;
         padding: 2rem;
     }
@@ -182,7 +182,7 @@
         <div class="issues-grid">
             <a href="https://websim.ai/@abandonedmuse/liminaltimes1" class="issue-link">
                 <div class="issue-card">
-                    <div class="thumbnail" style="background-image: url('data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'><rect width=\'400\' height=\'300\' fill=\'%23343434\'/><path d=\'M100,100 h200 v150 h-200z\' fill=\'%23454545\'/><rect x=\'150\' y=\'170\' width=\'40\' height=\'80\' fill=\'%23232323\'/></svg>')"></div>
+                    <div class="thumbnail" id="thumbnail1">Loading...</div>
                     <h2 class="issue-title">Issue 1: Abandoned Places</h2>
                     <p>Explore the haunting beauty of forgotten spaces and the stories they hold.</p>
                 </div>
@@ -190,7 +190,7 @@
 
             <a href="https://websim.ai/@abandonedmuse/liminaltimes2" class="issue-link">
                 <div class="issue-card">
-                    <div class="thumbnail" style="background-image: url('data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'><rect width=\'400\' height=\'300\' fill=\'%23343434\'/><path d=\'M0,150 L200,50 L400,150 L200,250 Z\' fill=\'%23454545\'/></svg>')"></div>
+                    <div class="thumbnail" id="thumbnail2">Loading...</div>
                     <h2 class="issue-title">Issue 2: Liminality</h2>
                     <p>Journey through the threshold spaces between what was and what will be.</p>
                 </div>
@@ -198,7 +198,7 @@
 
             <a href="https://websim.ai/@abandonedmuse/liminaltimes3" class="issue-link">
                 <div class="issue-card">
-                    <div class="thumbnail" style="background-image: url('data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'><rect width=\'400\' height=\'300\' fill=\'%23343434\'/><rect x=\'50\' y=\'50\' width=\'100\' height=\'100\' fill=\'%23454545\'/><rect x=\'250\' y=\'150\' width=\'100\' height=\'100\' fill=\'%23454545\'/></svg>')"></div>
+                    <div class="thumbnail" id="thumbnail3">Loading...</div>
                     <h2 class="issue-title">Issue 3: Digital Liminality</h2>
                     <p>Venture into the uncanny valley of digital spaces and virtual transitions.</p>
                 </div>
@@ -206,20 +206,20 @@
 
             <a href="https://websim.ai/@abandonedmuse/liminaltimes4" class="issue-link">
                 <div class="issue-card">
-                    <div class="thumbnail" style="background-image: url('data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'><rect width=\'400\' height=\'300\' fill=\'%23343434\'/><circle cx=\'200\' cy=\'150\' r=\'100\' fill=\'%23454545\'/><rect x=\'150\' y=\'100\' width=\'100\' height=\'100\' fill=\'%23232323\'/></svg>')"></div>
+                    <div class="thumbnail" id="thumbnail4">Loading...</div>
                     <h2 class="issue-title">Issue 4: Lost Media</h2>
                     <p>Uncover the mysteries of vanished content and forgotten broadcasts.</p>
                 </div>
             </a>
 
             <div class="issue-card coming-soon">
-                <div class="thumbnail" style="background-image: url('data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'><rect width=\'400\' height=\'300\' fill=\'%23343434\'/><text x=\'200\' y=\'150\' fill=\'%23454545\' font-size=\'40\' text-anchor=\'middle\'>Coming Soon</text></svg>')"></div>
+                <div class="thumbnail" id="thumbnail5">Loading...</div>
                 <h2 class="issue-title">Issue 5: Coming Soon</h2>
                 <p>The next chapter in our exploration of liminal spaces...</p>
             </div>
 
             <div class="issue-card coming-soon">
-                <div class="thumbnail" style="background-image: url('data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'><rect width=\'400\' height=\'300\' fill=\'%23343434\'/><text x=\'200\' y=\'150\' fill=\'%23454545\' font-size=\'40\' text-anchor=\'middle\'>Coming Soon</text></svg>')"></div>
+                <div class="thumbnail" id="thumbnail6">Loading...</div>
                 <h2 class="issue-title">Issue 6: Coming Soon</h2>
                 <p>Future mysteries await...</p>
             </div>
@@ -227,6 +227,59 @@
     </div>
 
     <script>
+        async function getAIImage(prompt) {
+            try {
+                const response = await fetch('/api/ai_completion', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        prompt: `Generate an SVG image based on the following description: ${prompt}
+                        
+                        <typescript-interface>
+                        interface Response {
+                            svg: string;
+                        }
+                        </typescript-interface>
+                        <example>
+                        {
+                            "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'>...</svg>"
+                        }
+                        </example>`,
+                        data: prompt
+                    }),
+                });
+                const data = await response.json();
+                return `data:image/svg+xml,${encodeURIComponent(data.svg)}`;
+            } catch (error) {
+                console.error('Error fetching AI image:', error);
+                return null;
+            }
+        }
+
+        // Initialize the thumbnails with AI-generated images
+        async function initializeThumbnails() {
+            const prompts = [
+                "An abandoned warehouse with broken windows and overgrown vegetation, liminal space style",
+                "A mysterious corridor that seems to stretch infinitely, liminal space aesthetic",
+                "A glitch art representation of a digital waiting room",
+                "An old TV static effect with mysterious shapes emerging",
+                "A foggy train station platform at twilight",
+                "A mysterious doorway leading to nowhere"
+            ];
+
+            for (let i = 1; i <= 6; i++) {
+                const thumbnail = document.getElementById(`thumbnail${i}`);
+                const imageUrl = await getAIImage(prompts[i-1]);
+                if (imageUrl) {
+                    thumbnail.style.backgroundImage = `url('${imageUrl}')`;
+                }
+            }
+        }
+
+        // Initialize hover effects
         document.querySelectorAll('.issue-card').forEach(card => {
             card.addEventListener('mousemove', (e) => {
                 const rect = card.getBoundingClientRect();
@@ -246,6 +299,9 @@
                 card.style.background = 'rgba(30, 30, 30, 0.8)';
             });
         });
+
+        // Start loading the images
+        initializeThumbnails();
     </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
