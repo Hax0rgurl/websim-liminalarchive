@@ -32,10 +32,39 @@
     h1 {
         font-size: 3.5rem;
         margin: 0;
-        background: linear-gradient(45deg, #b19cd9 0%, #ff6b6b 50%, #4ecdc4 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        animation: titleGlow 8s ease infinite;
+        color: #87CEEB;
+        text-shadow: 
+            0.02em 0 0 rgba(255,0,0,0.75),
+            -0.02em 0 0 rgba(0,255,0,0.75),
+            0 0.02em 0 rgba(0,0,255,0.75);
+        animation: glitch 2s infinite;
+    }
+
+    @keyframes glitch {
+        0% {
+            text-shadow: 
+                0.02em 0 0 rgba(255,0,0,0.75),
+                -0.02em 0 0 rgba(0,255,0,0.75),
+                0 0.02em 0 rgba(0,0,255,0.75);
+        }
+        2% {
+            text-shadow: 
+                0.03em 0 0 rgba(255,0,0,0.75),
+                -0.03em 0 0 rgba(0,255,0,0.75),
+                0 0.03em 0 rgba(0,0,255,0.75);
+        }
+        4% {
+            text-shadow: 
+                -0.03em 0 0 rgba(255,0,0,0.75),
+                0.03em 0 0 rgba(0,255,0,0.75),
+                0 -0.03em 0 rgba(0,0,255,0.75);
+        }
+        6% {
+            text-shadow: 
+                0.02em 0 0 rgba(255,0,0,0.75),
+                -0.02em 0 0 rgba(0,255,0,0.75),
+                0 0.02em 0 rgba(0,0,255,0.75);
+        }
     }
 
     .issues-grid {
@@ -55,32 +84,69 @@
         overflow: hidden;
     }
 
+    .thumbnail {
+        width: 100%;
+        height: 200px;
+        margin-bottom: 1rem;
+        background-size: cover;
+        background-position: center;
+        border-radius: 10px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .thumbnail::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+            to bottom,
+            rgba(0,0,0,0.2),
+            rgba(0,0,0,0.4)
+        );
+        pointer-events: none;
+    }
+
+    .thumbnail::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.15),
+            rgba(0, 0, 0, 0.15) 1px,
+            transparent 1px,
+            transparent 2px
+        );
+        pointer-events: none;
+        animation: scanline 10s linear infinite;
+    }
+
+    @keyframes scanline {
+        0% {
+            transform: translateY(-100%);
+        }
+        100% {
+            transform: translateY(100%);
+        }
+    }
+
     .issue-card:hover {
         transform: translateY(-5px);
         box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
         border-color: rgba(255, 255, 255, 0.2);
     }
 
-    .issue-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(45deg, transparent 0%, rgba(255, 255, 255, 0.1) 50%, transparent 100%);
-        transform: translateX(-100%);
-        transition: transform 0.6s ease;
-    }
-
-    .issue-card:hover::before {
-        transform: translateX(100%);
-    }
-
     .issue-title {
         font-size: 1.5rem;
         margin-bottom: 1rem;
-        color: #fff;
+        color: #87CEEB;
     }
 
     .issue-link {
@@ -89,19 +155,10 @@
         display: block;
     }
 
-    @keyframes titleGlow {
-        0%, 100% {
-            filter: drop-shadow(0 0 5px rgba(177, 156, 217, 0.5));
-        }
-        50% {
-            filter: drop-shadow(0 0 15px rgba(78, 205, 196, 0.5));
-        }
-    }
-
     .subtitle {
         font-size: 1.2rem;
         margin-top: 1rem;
-        color: #888;
+        color: #87CEEB;
     }
 
     .coming-soon {
@@ -122,6 +179,7 @@
         <div class="issues-grid">
             <a href="https://websim.ai/@abandonedmuse/liminaltimes1" class="issue-link">
                 <div class="issue-card">
+                    <div class="thumbnail" style="background-image: url('data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'><rect width=\'400\' height=\'300\' fill=\'%23343434\'/><path d=\'M100,100 h200 v150 h-200z\' fill=\'%23454545\'/><rect x=\'150\' y=\'170\' width=\'40\' height=\'80\' fill=\'%23232323\'/></svg>')"></div>
                     <h2 class="issue-title">Issue 1: Abandoned Places</h2>
                     <p>Explore the haunting beauty of forgotten spaces and the stories they hold.</p>
                 </div>
@@ -129,6 +187,7 @@
 
             <a href="https://websim.ai/@abandonedmuse/liminaltimes2" class="issue-link">
                 <div class="issue-card">
+                    <div class="thumbnail" style="background-image: url('data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'><rect width=\'400\' height=\'300\' fill=\'%23343434\'/><path d=\'M0,150 L200,50 L400,150 L200,250 Z\' fill=\'%23454545\'/></svg>')"></div>
                     <h2 class="issue-title">Issue 2: Liminality</h2>
                     <p>Journey through the threshold spaces between what was and what will be.</p>
                 </div>
@@ -136,6 +195,7 @@
 
             <a href="https://websim.ai/@abandonedmuse/liminaltimes3" class="issue-link">
                 <div class="issue-card">
+                    <div class="thumbnail" style="background-image: url('data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'><rect width=\'400\' height=\'300\' fill=\'%23343434\'/><rect x=\'50\' y=\'50\' width=\'100\' height=\'100\' fill=\'%23454545\'/><rect x=\'250\' y=\'150\' width=\'100\' height=\'100\' fill=\'%23454545\'/></svg>')"></div>
                     <h2 class="issue-title">Issue 3: Digital Liminality</h2>
                     <p>Venture into the uncanny valley of digital spaces and virtual transitions.</p>
                 </div>
@@ -143,17 +203,20 @@
 
             <a href="https://websim.ai/@abandonedmuse/liminaltimes4" class="issue-link">
                 <div class="issue-card">
+                    <div class="thumbnail" style="background-image: url('data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'><rect width=\'400\' height=\'300\' fill=\'%23343434\'/><circle cx=\'200\' cy=\'150\' r=\'100\' fill=\'%23454545\'/><rect x=\'150\' y=\'100\' width=\'100\' height=\'100\' fill=\'%23232323\'/></svg>')"></div>
                     <h2 class="issue-title">Issue 4: Lost Media</h2>
                     <p>Uncover the mysteries of vanished content and forgotten broadcasts.</p>
                 </div>
             </a>
 
             <div class="issue-card coming-soon">
+                <div class="thumbnail" style="background-image: url('data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'><rect width=\'400\' height=\'300\' fill=\'%23343434\'/><text x=\'200\' y=\'150\' fill=\'%23454545\' font-size=\'40\' text-anchor=\'middle\'>Coming Soon</text></svg>')"></div>
                 <h2 class="issue-title">Issue 5: Coming Soon</h2>
                 <p>The next chapter in our exploration of liminal spaces...</p>
             </div>
 
             <div class="issue-card coming-soon">
+                <div class="thumbnail" style="background-image: url('data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'><rect width=\'400\' height=\'300\' fill=\'%23343434\'/><text x=\'200\' y=\'150\' fill=\'%23454545\' font-size=\'40\' text-anchor=\'middle\'>Coming Soon</text></svg>')"></div>
                 <h2 class="issue-title">Issue 6: Coming Soon</h2>
                 <p>Future mysteries await...</p>
             </div>
