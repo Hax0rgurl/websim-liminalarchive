@@ -80,7 +80,7 @@
     }
 
     .issue-card {
-        min-height: 400px;
+        height: 400px; /* Set fixed height instead of min-height */
         width: 100%;
         box-sizing: border-box;
         padding: 1.5rem;
@@ -240,18 +240,14 @@
 
     @media screen and (max-width: 768px) {
         .issues-grid {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 1.5rem;
             padding: 1rem;
         }
 
         .issue-card {
-            min-height: 350px;
+            height: 400px; /* Keep consistent height even on mobile */
             padding: 1rem;
-        }
-
-        .thumbnail {
-            height: 150px;
         }
     }
 
@@ -259,6 +255,10 @@
         .issues-grid {
             grid-template-columns: 1fr;
             gap: 1.5rem;
+        }
+
+        .issue-card {
+            height: 400px; /* Maintain consistent height on smallest screens */
         }
 
         .container {
