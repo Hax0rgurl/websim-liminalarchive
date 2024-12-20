@@ -1,4 +1,4 @@
-<html><head><base href="." /> 
+<html><head><base href="."> 
 <meta charset="UTF-8">
 <title>Liminal Times - Archive</title>
 <style>
@@ -204,6 +204,17 @@
         text-decoration: none;
         position: relative;
         overflow: hidden;
+        animation: buttonRainbow 5s linear infinite;
+    }
+
+    @keyframes buttonRainbow {
+        0% { background: linear-gradient(45deg, #ff0000, #ff6600); }
+        16.666% { background: linear-gradient(45deg, #ff6600, #ffff00); }
+        33.333% { background: linear-gradient(45deg, #ffff00, #00ff00); }
+        50% { background: linear-gradient(45deg, #00ff00, #00ffff); }
+        66.666% { background: linear-gradient(45deg, #00ffff, #0000ff); }
+        83.333% { background: linear-gradient(45deg, #0000ff, #ff00ff); }
+        100% { background: linear-gradient(45deg, #ff00ff, #ff0000); }
     }
 
     .read-now-btn::before {
@@ -216,11 +227,11 @@
         background: linear-gradient(
             45deg,
             transparent,
-            rgba(255, 255, 255, 0.3),
+            rgba(255, 255, 255, 0.4),
             transparent
         );
         transform: rotate(45deg);
-        animation: shine 3s infinite;
+        animation: shine 2s infinite;
     }
 
     @keyframes shine {
@@ -234,7 +245,8 @@
     }
 
     .coming-soon .read-now-btn {
-        background: linear-gradient(45deg, #666, #999);
+        opacity: 0.5;
+        filter: grayscale(50%);
         cursor: not-allowed;
     }
 
@@ -279,7 +291,7 @@
         }
     }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&amp;display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
@@ -383,17 +395,16 @@
         </div>
     </div>
 
-    <script>
-        async function getAIImage(prompt) {
-            try {
-                const response = await fetch('/api/ai_completion', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        prompt: `Generate an SVG image based on the following description: ${prompt}
+    <script>async function getAIImage(prompt) {
+  try {
+    const response = await fetch('/api/ai_completion', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        prompt: `Generate an SVG image based on the following description: ${prompt}
                         
                         <typescript-interface>
                         interface Response {
@@ -405,66 +416,46 @@
                             "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'>...</svg>"
                         }
                         </example>`,
-                        data: prompt
-                    }),
-                });
-                const data = await response.json();
-                return `data:image/svg+xml,${encodeURIComponent(data.svg)}`;
-            } catch (error) {
-                console.error('Error fetching AI image:', error);
-                return null;
-            }
-        }
-
-        async function initializeThumbnails() {
-            const prompts = [
-                "An abandoned warehouse with broken windows and overgrown vegetation, liminal space style",
-                "A mysterious corridor that seems to stretch infinitely, liminal space aesthetic",
-                "A glitch art representation of a digital waiting room",
-                "An old TV static effect with mysterious shapes emerging",
-                "A clock frozen in time in an empty room",
-                "Impossible architecture from dreams with twisted staircases",
-                "Static waves and mysterious radio equipment",
-                "Abandoned virtual plaza with digital decay",
-                "Empty subway platform at 3AM",
-                "Recursive hallways with mirrors",
-                "Corrupted digital landscape with glitch effects",
-                "Abstract void space with mysterious geometry"
-            ];
-
-            for (let i = 1; i <= 12; i++) {
-                const thumbnail = document.getElementById(`thumbnail${i}`);
-                const imageUrl = await getAIImage(prompts[i-1]);
-                if (imageUrl) {
-                    thumbnail.style.backgroundImage = `url('${imageUrl}')`;
-                }
-            }
-        }
-
-        document.querySelectorAll('.issue-card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                
-                card.style.background = `
+        data: prompt
+      })
+    });
+    const data = await response.json();
+    return `data:image/svg+xml,${encodeURIComponent(data.svg)}`;
+  } catch (error) {
+    console.error('Error fetching AI image:', error);
+    return null;
+  }
+}
+async function initializeThumbnails() {
+  const prompts = ["An abandoned warehouse with broken windows and overgrown vegetation, liminal space style", "A mysterious corridor that seems to stretch infinitely, liminal space aesthetic", "A glitch art representation of a digital waiting room", "An old TV static effect with mysterious shapes emerging", "A clock frozen in time in an empty room", "Impossible architecture from dreams with twisted staircases", "Static waves and mysterious radio equipment", "Abandoned virtual plaza with digital decay", "Empty subway platform at 3AM", "Recursive hallways with mirrors", "Corrupted digital landscape with glitch effects", "Abstract void space with mysterious geometry"];
+  for (let i = 1; i <= 12; i++) {
+    const thumbnail = document.getElementById(`thumbnail${i}`);
+    const imageUrl = await getAIImage(prompts[i - 1]);
+    if (imageUrl) {
+      thumbnail.style.backgroundImage = `url('${imageUrl}')`;
+    }
+  }
+}
+document.querySelectorAll('.issue-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    card.style.background = `
                     radial-gradient(
                         circle at ${x}px ${y}px,
                         rgba(40, 40, 40, 0.8),
                         rgba(30, 30, 30, 0.8)
                     )
                 `;
-                card.style.filter = 'brightness(1.2)';
-            });
-
-            card.addEventListener('mouseleave', () => {
-                card.style.background = 'rgba(30, 30, 30, 0.8)';
-                card.style.filter = 'brightness(1)';
-            });
-        });
-
-        initializeThumbnails();
-    </script>
+    card.style.filter = 'brightness(1.2)';
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.background = 'rgba(30, 30, 30, 0.8)';
+    card.style.filter = 'brightness(1)';
+  });
+});
+initializeThumbnails();</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
