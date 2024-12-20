@@ -204,17 +204,15 @@
         text-decoration: none;
         position: relative;
         overflow: hidden;
-        animation: buttonRainbow 5s linear infinite;
+        animation: buttonRainbow 8s ease-in-out infinite;
     }
 
     @keyframes buttonRainbow {
-        0% { background: linear-gradient(45deg, #ff0000, #ff6600); }
-        16.666% { background: linear-gradient(45deg, #ff6600, #ffff00); }
-        33.333% { background: linear-gradient(45deg, #ffff00, #00ff00); }
-        50% { background: linear-gradient(45deg, #00ff00, #00ffff); }
-        66.666% { background: linear-gradient(45deg, #00ffff, #0000ff); }
-        83.333% { background: linear-gradient(45deg, #0000ff, #ff00ff); }
-        100% { background: linear-gradient(45deg, #ff00ff, #ff0000); }
+        0%, 100% { background: linear-gradient(45deg, #ff0000, #ff6600); }
+        20% { background: linear-gradient(45deg, #ff6600, #ffff00); }
+        40% { background: linear-gradient(45deg, #ffff00, #00ff00); }
+        60% { background: linear-gradient(45deg, #00ff00, #00ffff); }
+        80% { background: linear-gradient(45deg, #00ffff, #0000ff); }
     }
 
     .read-now-btn::before {
