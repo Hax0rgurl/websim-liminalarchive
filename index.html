@@ -80,7 +80,7 @@
     }
 
     .issue-card {
-        height: 400px; /* Set fixed height instead of min-height */
+        height: 400px; 
         width: 100%;
         box-sizing: border-box;
         padding: 1.5rem;
@@ -91,7 +91,7 @@
         background: rgba(30, 30, 30, 0.8);
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 15px;
-        transition: all 0.3s ease;
+        transition: all 0.5s;
         overflow: hidden;
     }
 
@@ -159,29 +159,65 @@
     }
 
     .issue-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-        border-color: rgba(255, 255, 255, 0.2);
+        transform: rotateX(10deg) rotateY(-10deg) translateZ(30px);
+        box-shadow: -20px 20px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .issue-card:hover .thumbnail::after {
+        background: linear-gradient(
+            45deg, 
+            rgba(255,0,0,0.2), 
+            rgba(255,255,0,0.2), 
+            rgba(0,255,0,0.2), 
+            rgba(0,0,255,0.2), 
+            rgba(255,0,0,0.2)
+        );
+        background-size: 400% 400%;
+        animation: hoverGradient 3s linear infinite;
+    }
+
+    @keyframes hoverGradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
     }
 
     .issue-title {
         font-size: clamp(1.2rem, 3vw, 1.5rem);
         margin-bottom: 1rem;
-        color: #87CEEB;
-        font-family: 'Raleway', sans-serif;
-    }
-
-    .issue-link {
-        text-decoration: none;
-        color: inherit;
-        display: block;
+        background: linear-gradient(45deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+        background-size: 400% 400%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: rainbowText 8s ease infinite;
     }
 
     .subtitle {
         font-size: clamp(1rem, 3vw, 1.2rem);
         margin-top: 1rem;
-        color: #87CEEB;
-        font-family: 'Raleway', sans-serif;
+        background: linear-gradient(45deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+        background-size: 400% 400%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: rainbowText 8s ease infinite;
+    }
+
+    @keyframes rainbowText {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }  
+    }
+
+    body {
+        background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+    }
+
+    @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
     }
 
     .coming-soon {
@@ -254,6 +290,14 @@
         cursor: not-allowed;
     }
 
+    .issue-card p {
+        color: #e0e0e0;
+    }
+
+    .issue-link {
+        text-decoration: none;
+    }
+
     @media screen and (max-width: 768px) {
         .issues-grid {
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -262,7 +306,7 @@
         }
 
         .issue-card {
-            height: 400px; /* Keep consistent height even on mobile */
+            height: 400px; 
             padding: 1rem;
         }
     }
@@ -274,7 +318,7 @@
         }
 
         .issue-card {
-            height: 400px; /* Maintain consistent height on smallest screens */
+            height: 400px; 
         }
 
         .container {
@@ -299,14 +343,14 @@
 </head>
 <body>
     <header>
-        <h1>LIMINAL TIMES</h1>
-        <div class="subtitle">Exploring the In-Between Spaces</div>
+        <h1>Liminal Times</h1>
+        <div class="subtitle">Venture into the Spaces Between</div>
     </header>
 
     <div class="container">
         <div class="issues-grid">
             <a href="https://websim.ai/@abandonedmuse/liminaltimes1" class="issue-link">
-                <div class="issue-card">
+                <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
                     <div class="thumbnail" id="thumbnail1">Loading...</div>
                     <h2 class="issue-title">Issue 1: Abandoned Places</h2>
                     <p>Explore the haunting beauty of forgotten spaces and the stories they hold.</p>
@@ -315,7 +359,7 @@
             </a>
 
             <a href="https://websim.ai/@abandonedmuse/liminaltimes2" class="issue-link">
-                <div class="issue-card">
+                <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
                     <div class="thumbnail" id="thumbnail2">Loading...</div>
                     <h2 class="issue-title">Issue 2: Liminality</h2>
                     <p>Journey through the threshold spaces between what was and what will be.</p>
@@ -324,7 +368,7 @@
             </a>
 
             <a href="https://websim.ai/@abandonedmuse/liminaltimes3" class="issue-link">
-                <div class="issue-card">
+                <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
                     <div class="thumbnail" id="thumbnail3">Loading...</div>
                     <h2 class="issue-title">Issue 3: Digital Liminality</h2>
                     <p>Venture into the uncanny valley of digital spaces and virtual transitions.</p>
@@ -333,7 +377,7 @@
             </a>
 
             <a href="https://websim.ai/@abandonedmuse/liminaltimes4" class="issue-link">
-                <div class="issue-card">
+                <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
                     <div class="thumbnail" id="thumbnail4">Loading...</div>
                     <h2 class="issue-title">Issue 4: Lost Media</h2>
                     <p>Uncover the mysteries of vanished content and forgotten broadcasts.</p>
@@ -341,56 +385,56 @@
                 </div>
             </a>
 
-            <div class="issue-card coming-soon">
+            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
                 <div class="thumbnail" id="thumbnail5">Loading...</div>
                 <h2 class="issue-title">Issue 5: Temporal Spaces</h2>
                 <p>Exploring the spaces where time seems to stand still...</p>
                 <div class="read-now-btn">Coming Soon</div>
             </div>
 
-            <div class="issue-card coming-soon">
+            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
                 <div class="thumbnail" id="thumbnail6">Loading...</div>
                 <h2 class="issue-title">Issue 6: Dream Architecture</h2>
                 <p>Walking through the impossible structures of our dreams...</p>
                 <div class="read-now-btn">Coming Soon</div>
             </div>
 
-            <div class="issue-card coming-soon">
+            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
                 <div class="thumbnail" id="thumbnail7">Loading...</div>
                 <h2 class="issue-title">Issue 7: Lost Frequencies</h2>
                 <p>Tuning into the static between radio stations...</p>
                 <div class="read-now-btn">Coming Soon</div>
             </div>
 
-            <div class="issue-card coming-soon">
+            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
                 <div class="thumbnail" id="thumbnail8">Loading...</div>
                 <h2 class="issue-title">Issue 8: Virtual Ruins</h2>
                 <p>Discovering abandoned digital landscapes...</p>
                 <div class="read-now-btn">Coming Soon</div>
             </div>
 
-            <div class="issue-card coming-soon">
+            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
                 <div class="thumbnail" id="thumbnail9">Loading...</div>
                 <h2 class="issue-title">Issue 9: Midnight Transit</h2>
                 <p>Journeys through empty stations and endless night rides...</p>
                 <div class="read-now-btn">Coming Soon</div>
             </div>
 
-            <div class="issue-card coming-soon">
+            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
                 <div class="thumbnail" id="thumbnail10">Loading...</div>
                 <h2 class="issue-title">Issue 10: Memory Loops</h2>
                 <p>Exploring the spaces where memories repeat endlessly...</p>
                 <div class="read-now-btn">Coming Soon</div>
             </div>
 
-            <div class="issue-card coming-soon">
+            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
                 <div class="thumbnail" id="thumbnail11">Loading...</div>
                 <h2 class="issue-title">Issue 11: Digital Decay</h2>
                 <p>Witnessing the erosion of virtual spaces...</p>
                 <div class="read-now-btn">Coming Soon</div>
             </div>
 
-            <div class="issue-card coming-soon">
+            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
                 <div class="thumbnail" id="thumbnail12">Loading...</div>
                 <h2 class="issue-title">Issue 12: The Void</h2>
                 <p>Peering into the spaces between spaces...</p>
@@ -399,17 +443,16 @@
         </div>
     </div>
 
-    <script>
-        async function getAIImage(prompt) {
-            try {
-                const response = await fetch('/api/ai_completion', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        prompt: `Generate an SVG image based on the following description: ${prompt}
+    <script>async function getAIImage(prompt) {
+  try {
+    const response = await fetch('/api/ai_completion', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        prompt: `Generate an SVG image based on the following description: ${prompt}
                         
                         <typescript-interface>
                         interface Response {
@@ -421,44 +464,40 @@
                             "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'>...</svg>"
                         }
                         </example>`,
-                        data: prompt
-                    })
-                });
-                const data = await response.json();
-                return `data:image/svg+xml,${encodeURIComponent(data.svg)}`;
-            } catch (error) {
-                console.error('Error fetching AI image:', error);
-                return null;
-            }
-        }
-
-        async function initializeThumbnails() {
-            const prompts = [
-                "An abandoned warehouse with broken windows and overgrown vegetation, liminal space style",
-                "A mysterious corridor that seems to stretch infinitely, liminal space aesthetic",
-                "A glitch art representation of a digital waiting room", 
-                "An old TV static effect with mysterious shapes emerging",
-                "A clock frozen in time in an empty room",
-                "Impossible architecture from dreams with twisted staircases", 
-                "Static waves and mysterious radio equipment",
-                "Abandoned virtual plaza with digital decay",
-                "Empty subway platform at 3AM",
-                "Recursive hallways with mirrors",
-                "Corrupted digital landscape with glitch effects",
-                "Abstract void space with mysterious geometry"
-            ];
-
-            for (let i = 1; i <= 12; i++) {
-                const thumbnail = document.getElementById(`thumbnail${i}`);
-                const imageUrl = await getAIImage(prompts[i - 1]);
-                if (imageUrl) {
-                    thumbnail.style.backgroundImage = `url('${imageUrl}')`;
-                }
-            }
-        }
-
-        initializeThumbnails();
-    </script>
+        data: prompt
+      })
+    });
+    const data = await response.json();
+    return `data:image/svg+xml,${encodeURIComponent(data.svg)}`;
+  } catch (error) {
+    console.error('Error fetching AI image:', error);
+    return null;
+  }
+}
+async function initializeThumbnails() {
+  const prompts = ["An abandoned warehouse with broken windows and overgrown vegetation, liminal space style", "A mysterious corridor that seems to stretch infinitely, liminal space aesthetic", "A glitch art representation of a digital waiting room", "An old TV static effect with mysterious shapes emerging", "A clock frozen in time in an empty room", "Impossible architecture from dreams with twisted staircases", "Static waves and mysterious radio equipment", "Abandoned virtual plaza with digital decay", "Empty subway platform at 3AM", "Recursive hallways with mirrors", "Corrupted digital landscape with glitch effects", "Abstract void space with mysterious geometry"];
+  for (let i = 1; i <= 12; i++) {
+    const thumbnail = document.getElementById(`thumbnail${i}`);
+    const imageUrl = await getAIImage(prompts[i - 1]);
+    if (imageUrl) {
+      thumbnail.style.backgroundImage = `url('${imageUrl}')`;
+    }
+  }
+}
+function handleMouseMove(e) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  e.currentTarget.style.setProperty('--x', `${x}px`);
+  e.currentTarget.style.setProperty('--y', `${y}px`);
+}
+function handleMouseLeave() {
+  document.querySelectorAll('.issue-card').forEach(card => {
+    card.style.removeProperty('--x');
+    card.style.removeProperty('--y');
+  });
+}
+initializeThumbnails();</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
