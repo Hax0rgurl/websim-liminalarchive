@@ -114,73 +114,13 @@
         border-radius: 10px;
         position: relative;
         overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-color: rgba(40, 40, 40, 0.8);
-        color: #888;
-        font-style: italic;
     }
 
-    .thumbnail::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: linear-gradient(
-            to bottom,
-            rgba(0,0,0,0.2),
-            rgba(0,0,0,0.4)
-        );
-        pointer-events: none;
-    }
-
-    .thumbnail::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: repeating-linear-gradient(
-            0deg,
-            rgba(0, 0, 0, 0.15),
-            rgba(0, 0, 0, 0.15) 1px,
-            transparent 1px,
-            transparent 2px
-        );
-        pointer-events: none;
-        animation: scanline 10s linear infinite;
-    }
-
-    @keyframes scanline {
-        0% {
-            transform: translateY(-100%);
-        }
-        100% {
-            transform: translateY(100%);
-        }
-    }
-
-    .issue-card:hover .thumbnail::after {
-        background: linear-gradient(
-            45deg, 
-            rgba(255,0,0,0.2), 
-            rgba(255,255,0,0.2), 
-            rgba(0,255,0,0.2), 
-            rgba(0,0,255,0.2), 
-            rgba(255,0,0,0.2)
-        );
-        background-size: 400% 400%;
-        animation: hoverGradient 3s linear infinite;
-    }
-
-    @keyframes hoverGradient {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
+    .thumbnail img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
     }
 
     .issue-title {
@@ -349,161 +289,98 @@
     </header>
 
     <div class="container">
-        <div class="issues-grid">
-            <a href="https://websim.ai/@abandonedmuse/liminaltimes1" class="issue-link">
-                <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                    <div class="thumbnail" id="thumbnail1">Loading...</div>
-                    <h2 class="issue-title">Issue 1: Abandoned Places</h2>
-                    <p>Explore the haunting beauty of forgotten spaces and the stories they hold.</p>
-                    <div class="read-now-btn">Read Now</div>
-                </div>
-            </a>
-
-            <a href="https://websim.ai/@abandonedmuse/liminaltimes2" class="issue-link">
-                <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                    <div class="thumbnail" id="thumbnail2">Loading...</div>
-                    <h2 class="issue-title">Issue 2: Liminality</h2>
-                    <p>Journey through the threshold spaces between what was and what will be.</p>
-                    <div class="read-now-btn">Read Now</div>
-                </div>
-            </a>
-
-            <a href="https://websim.ai/@abandonedmuse/liminaltimes3" class="issue-link">
-                <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                    <div class="thumbnail" id="thumbnail3">Loading...</div>
-                    <h2 class="issue-title">Issue 3: Digital Liminality</h2>
-                    <p>Venture into the uncanny valley of digital spaces and virtual transitions.</p>
-                    <div class="read-now-btn">Read Now</div>
-                </div>
-            </a>
-
-            <a href="https://websim.ai/@abandonedmuse/liminaltimes4" class="issue-link">
-                <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                    <div class="thumbnail" id="thumbnail4">Loading...</div>
-                    <h2 class="issue-title">Issue 4: Lost Media</h2>
-                    <p>Uncover the mysteries of vanished content and forgotten broadcasts.</p>
-                    <div class="read-now-btn">Read Now</div>
-                </div>
-            </a>
-
-            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                <div class="thumbnail" id="thumbnail5">Loading...</div>
-                <h2 class="issue-title">Issue 5: Temporal Spaces</h2>
-                <p>Exploring the spaces where time seems to stand still...</p>
-                <div class="read-now-btn">Coming Soon</div>
-            </div>
-
-            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                <div class="thumbnail" id="thumbnail6">Loading...</div>
-                <h2 class="issue-title">Issue 6: Dream Architecture</h2>
-                <p>Walking through the impossible structures of our dreams...</p>
-                <div class="read-now-btn">Coming Soon</div>
-            </div>
-
-            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                <div class="thumbnail" id="thumbnail7">Loading...</div>
-                <h2 class="issue-title">Issue 7: Lost Frequencies</h2>
-                <p>Tuning into the static between radio stations...</p>
-                <div class="read-now-btn">Coming Soon</div>
-            </div>
-
-            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                <div class="thumbnail" id="thumbnail8">Loading...</div>
-                <h2 class="issue-title">Issue 8: Virtual Ruins</h2>
-                <p>Discovering abandoned digital landscapes...</p>
-                <div class="read-now-btn">Coming Soon</div>
-            </div>
-
-            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                <div class="thumbnail" id="thumbnail9">Loading...</div>
-                <h2 class="issue-title">Issue 9: Midnight Transit</h2>
-                <p>Journeys through empty stations and endless night rides...</p>
-                <div class="read-now-btn">Coming Soon</div>
-            </div>
-
-            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                <div class="thumbnail" id="thumbnail10">Loading...</div>
-                <h2 class="issue-title">Issue 10: Memory Loops</h2>
-                <p>Exploring the spaces where memories repeat endlessly...</p>
-                <div class="read-now-btn">Coming Soon</div>
-            </div>
-
-            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                <div class="thumbnail" id="thumbnail11">Loading...</div>
-                <h2 class="issue-title">Issue 11: Digital Decay</h2>
-                <p>Witnessing the erosion of virtual spaces...</p>
-                <div class="read-now-btn">Coming Soon</div>
-            </div>
-
-            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                <div class="thumbnail" id="thumbnail12">Loading...</div>
-                <h2 class="issue-title">Issue 12: The Void</h2>
-                <p>Peering into the spaces between spaces...</p>
-                <div class="read-now-btn">Coming Soon</div>
-            </div>
+        <div class="issues-grid" id="projects-container">
+            <!-- Projects will be inserted here -->
         </div>
     </div>
 
-    <script>async function getSiteThumbnail(siteId) {
-  try {
-    const response = await fetch(`/api/v1/users/abandonedmuse/projects?first=10&posted=true`);
-    if (!response.ok) throw new Error(`Failed to fetch projects: ${response.status}`);
-    const data = await response.json();
-    const matchingProject = data.projects.data.find(projectData => {
-      const project = projectData.project;
-      return project.posted && project.created_by.username === 'abandonedmuse' && project.slug === siteId;
-    });
-    if (matchingProject?.site?.id) {
-      return `https://images.websim.ai/v1/site/${matchingProject.site.id}/600`;
-    }
-    return null;
-  } catch (error) {
-    console.error('Error getting thumbnail:', error);
-    return null;
-  }
-}
-async function initializeThumbnails() {
-  const siteIds = {
-    thumbnail1: 'liminaltimes1',
-    thumbnail2: 'liminaltimes2',
-    thumbnail3: 'liminaltimes3',
-    thumbnail4: 'liminaltimes4'
-  };
-  for (const [thumbnailId, siteId] of Object.entries(siteIds)) {
-    const thumbnail = document.getElementById(thumbnailId);
-    if (thumbnail) {
-      const imageUrl = await getSiteThumbnail(siteId);
-      if (imageUrl) {
-        thumbnail.style.backgroundImage = `url('${imageUrl}')`;
-        thumbnail.textContent = '';
-      } else {
-        thumbnail.textContent = 'Issue Coming Soon...';
-      }
-    }
-  }
-  const gradients = ['linear-gradient(45deg, #ff3366, #ff6633)', 'linear-gradient(45deg, #33ff66, #33ff99)', 'linear-gradient(45deg, #6633ff, #9933ff)', 'linear-gradient(45deg, #ff33cc, #ff33ff)', 'linear-gradient(45deg, #33ccff, #3366ff)', 'linear-gradient(45deg, #ffcc33, #ff9933)', 'linear-gradient(45deg, #cc33ff, #9933cc)', 'linear-gradient(45deg, #33ffcc, #33cccc)'];
-  for (let i = 5; i <= 12; i++) {
-    const thumbnail = document.getElementById(`thumbnail${i}`);
-    if (thumbnail) {
-      thumbnail.style.background = gradients[i - 5];
-      thumbnail.textContent = 'Issue Coming Soon...';
-    }
-  }
-}
-function handleMouseMove(e) {
-  const rect = e.currentTarget.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  e.currentTarget.style.setProperty('--x', `${x}px`);
-  e.currentTarget.style.setProperty('--y', `${y}px`);
-}
-function handleMouseLeave() {
-  document.querySelectorAll('.issue-card').forEach(card => {
-    card.style.removeProperty('--x');
-    card.style.removeProperty('--y');
-  });
-}
-initializeThumbnails();</script>
+    <script>
+        function handleMouseMove(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            e.currentTarget.style.setProperty('--x', `${x}px`);
+            e.currentTarget.style.setProperty('--y', `${y}px`);
+        }
+
+        function handleMouseLeave() {
+            document.querySelectorAll('.issue-card').forEach(card => {
+                card.style.removeProperty('--x');
+                card.style.removeProperty('--y');
+            });
+        }
+
+        async function loadUserProjects() { 
+            try { 
+                const projectsContainer = document.getElementById('projects-container'); 
+                const response = await fetch('/api/v1/users/abandonedmuse/projects?first=12&posted=true'); 
+                if (!response.ok) throw new Error(`Failed to fetch projects: ${response.status}`); 
+                const data = await response.json(); 
+                if (!data.projects || !data.projects.data) { 
+                    projectsContainer.innerHTML = '<p>No projects found.</p>'; 
+                    return; 
+                } 
+                projectsContainer.innerHTML = ''; 
+                let projectsDisplayed = 0; 
+                const maxProjectsToShow = 12; 
+                for (const projectData of data.projects.data) { 
+                    const project = projectData.project; 
+                    const site = projectData.site; 
+                    if (project.posted && project.created_by.username === 'abandonedmuse') { 
+                        const issueNumber = projectsDisplayed + 1;
+                        const projectLink = `https://websim.ai/p/${project.id}`;
+                        const issueTitle = project.title || `Issue ${issueNumber}`;
+                        const thumbnailUrl = site && site.id ? `https://images.websim.ai/v1/site/${site.id}/600` : 'https://myspace.com/images/default_project_thumbnail.png';
+
+                        const issueCardLink = document.createElement('a');
+                        issueCardLink.href = projectLink;
+                        issueCardLink.className = 'issue-link';
+
+                        const issueCard = document.createElement('div');
+                        issueCard.className = 'issue-card';
+                        issueCard.style.background = 'radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))';
+                        issueCard.onmousemove = handleMouseMove;
+                        issueCard.onmouseleave = handleMouseLeave;
+
+                        const thumbnailDiv = document.createElement('div');
+                        thumbnailDiv.className = 'thumbnail';
+                        thumbnailDiv.innerHTML = `<img src="${thumbnailUrl}" alt="${issueTitle}">`;
+
+                        const issueTitleElement = document.createElement('h2');
+                        issueTitleElement.className = 'issue-title';
+                        issueTitleElement.textContent = issueTitle;
+
+                        const issueDescription = document.createElement('p');
+                        issueDescription.textContent = project.description || '';
+
+                        const readNowBtn = document.createElement('div');
+                        readNowBtn.className = 'read-now-btn';
+                        readNowBtn.textContent = 'Read Now';
+
+                        issueCard.appendChild(thumbnailDiv);
+                        issueCard.appendChild(issueTitleElement);
+                        issueCard.appendChild(issueDescription);
+                        issueCard.appendChild(readNowBtn);
+
+                        issueCardLink.appendChild(issueCard);
+
+                        projectsContainer.appendChild(issueCardLink); 
+
+                        projectsDisplayed++; 
+                        if (projectsDisplayed >= maxProjectsToShow) break; 
+                    } 
+                } 
+                if (projectsContainer.children.length === 0) { 
+                    projectsContainer.innerHTML = '<p>No projects found.</p>'; 
+                } 
+            } catch (error) { 
+                console.error('Error loading projects:', error); 
+                document.getElementById('projects-container').innerHTML = '<p>Error loading projects. Please try again later.</p>'; 
+            } 
+        }
+
+        loadUserProjects();
+    </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
