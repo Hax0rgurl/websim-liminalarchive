@@ -116,11 +116,65 @@
         overflow: hidden;
     }
 
-    .thumbnail img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 10px;
+    .thumbnail::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+            to bottom,
+            rgba(0,0,0,0.2),
+            rgba(0,0,0,0.4)
+        );
+        pointer-events: none;
+    }
+
+    .thumbnail::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.15),
+            rgba(0, 0, 0, 0.15) 1px,
+            transparent 1px,
+            transparent 2px
+        );
+        pointer-events: none;
+        animation: scanline 10s linear infinite;
+    }
+
+    @keyframes scanline {
+        0% {
+            transform: translateY(-100%);
+        }
+        100% {
+            transform: translateY(100%);
+        }
+    }
+
+    .issue-card:hover .thumbnail::after {
+        background: linear-gradient(
+            45deg, 
+            rgba(255,0,0,0.2), 
+            rgba(255,255,0,0.2), 
+            rgba(0,255,0,0.2), 
+            rgba(0,0,255,0.2), 
+            rgba(255,0,0,0.2)
+        );
+        background-size: 400% 400%;
+        animation: hoverGradient 3s linear infinite;
+    }
+
+    @keyframes hoverGradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
     }
 
     .issue-title {
@@ -289,12 +343,196 @@
     </header>
 
     <div class="container">
-        <div class="issues-grid" id="projects-container">
-            <!-- Projects will be inserted here -->
+        <div class="issues-grid" id="issues-grid">
+            <!-- Dynamic Issues will be loaded here -->
         </div>
     </div>
 
     <script>
+        async function getAIImage(prompt) {
+            try {
+                const response = await fetch('/api/ai_completion', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        prompt: `Generate an SVG image based on the following description: ${prompt}
+                        
+                        <typescript-interface>
+                        interface Response {
+                            svg: string;
+                        }
+                        </typescript-interface>
+                        <example>
+                        {
+                            "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'>...</svg>"
+                        }
+                        </example>`,
+                        data: prompt
+                    })
+                });
+                const data = await response.json();
+                return `data:image/svg+xml,${encodeURIComponent(data.svg)}`;
+            } catch (error) {
+                console.error('Error fetching AI image:', error);
+                return null;
+            }
+        }
+
+        async function loadUserProjects() {
+            try {
+                const response = await fetch('/api/v1/users/abandonedmuse/projects?first=10&posted=true');
+                if (!response.ok) throw new Error(`Failed to fetch projects: ${response.status}`);
+                const data = await response.json();
+                if (!data.projects || !data.projects.data) {
+                    console.error('No projects found.');
+                    return;
+                }
+                const issuesGrid = document.getElementById('issues-grid');
+                const projects = data.projects.data.filter(projectData => 
+                    projectData.project.title && projectData.project.title.startsWith('Liminal Times'));
+
+                // Prepare prompts for AI-generated images for coming soon issues
+                const aiPrompts = [
+                    "An old TV static effect with mysterious shapes emerging",
+                    "A clock frozen in time in an empty room",
+                    "Impossible architecture from dreams with twisted staircases",
+                    "Static waves and mysterious radio equipment",
+                    "Abandoned virtual plaza with digital decay",
+                    "Empty subway platform at 3AM",
+                    "Recursive hallways with mirrors",
+                    "Corrupted digital landscape with glitch effects",
+                    "Abstract void space with mysterious geometry"
+                ];
+
+                let issueNumber = 1;
+
+                // Add published issues
+                for (const projectData of projects) {
+                    const project = projectData.project;
+                    const site = projectData.site;
+
+                    const issueLink = document.createElement('a');
+                    issueLink.href = `https://websim.ai/p/${project.id}`;
+                    issueLink.className = 'issue-link';
+
+                    const issueCard = document.createElement('div');
+                    issueCard.className = 'issue-card';
+                    issueCard.style.background = 'radial-gradient(circle at var(--x) var(--y), rgba(40,40,40,0.8), rgba(30,30,30,0.8))';
+                    issueCard.setAttribute('onmousemove', 'handleMouseMove(event)');
+                    issueCard.setAttribute('onmouseleave', 'handleMouseLeave()');
+
+                    const thumbnailDiv = document.createElement('div');
+                    thumbnailDiv.className = 'thumbnail';
+                    thumbnailDiv.id = `thumbnail${issueNumber}`;
+
+                    const thumbnailUrl = site && site.id ? `https://images.websim.ai/v1/site/${site.id}/600` : '';
+                    if (thumbnailUrl) {
+                        thumbnailDiv.style.backgroundImage = `url('${thumbnailUrl}')`;
+                    }
+
+                    const issueTitle = document.createElement('h2');
+                    issueTitle.className = 'issue-title';
+                    issueTitle.textContent = project.title;
+
+                    const description = document.createElement('p');
+                    description.textContent = project.description || 'Explore this issue.';
+
+                    const readNowBtn = document.createElement('div');
+                    readNowBtn.className = 'read-now-btn';
+                    readNowBtn.textContent = 'Read Now';
+
+                    issueCard.appendChild(thumbnailDiv);
+                    issueCard.appendChild(issueTitle);
+                    issueCard.appendChild(description);
+                    issueCard.appendChild(readNowBtn);
+
+                    issueLink.appendChild(issueCard);
+                    issuesGrid.appendChild(issueLink);
+
+                    issueNumber++;
+                }
+
+                // Add coming soon issues
+                const comingSoonIssues = [
+                    {title: "Issue 4: Lost Media", description: "Uncover the mysteries of vanished content and forgotten broadcasts."},
+                    {title: "Issue 5: Temporal Spaces", description: "Exploring the spaces where time seems to stand still..."},
+                    {title: "Issue 6: Dream Architecture", description: "Walking through the impossible structures of our dreams..."},
+                    {title: "Issue 7: Lost Frequencies", description: "Tuning into the static between radio stations..."},
+                    {title: "Issue 8: Virtual Ruins", description: "Discovering abandoned digital landscapes..."},
+                    {title: "Issue 9: Midnight Transit", description: "Journeys through empty stations and endless night rides..."},
+                    {title: "Issue 10: Memory Loops", description: "Exploring the spaces where memories repeat endlessly..."},
+                    {title: "Issue 11: Digital Decay", description: "Witnessing the erosion of virtual spaces..."},
+                    {title: "Issue 12: The Void", description: "Peering into the spaces between spaces..."}
+                ];
+
+                for (let i = 0; i < comingSoonIssues.length; i++) {
+                    const issue = comingSoonIssues[i];
+
+                    const issueCard = document.createElement('div');
+                    issueCard.className = 'issue-card coming-soon';
+                    issueCard.style.background = 'radial-gradient(circle at var(--x) var(--y), rgba(40,40,40,0.8), rgba(30,30,30,0.8))';
+                    issueCard.setAttribute('onmousemove', 'handleMouseMove(event)');
+                    issueCard.setAttribute('onmouseleave', 'handleMouseLeave()');
+
+                    const thumbnailDiv = document.createElement('div');
+                    thumbnailDiv.className = 'thumbnail';
+                    thumbnailDiv.id = `thumbnail${issueNumber}`;
+
+                    const issueTitle = document.createElement('h2');
+                    issueTitle.className = 'issue-title';
+                    issueTitle.textContent = issue.title;
+
+                    const description = document.createElement('p');
+                    description.textContent = issue.description;
+
+                    const readNowBtn = document.createElement('div');
+                    readNowBtn.className = 'read-now-btn';
+                    readNowBtn.textContent = 'Coming Soon';
+
+                    issueCard.appendChild(thumbnailDiv);
+                    issueCard.appendChild(issueTitle);
+                    issueCard.appendChild(description);
+                    issueCard.appendChild(readNowBtn);
+
+                    issuesGrid.appendChild(issueCard);
+
+                    issueNumber++;
+                }
+
+                // Initialize AI-generated thumbnails for coming soon issues
+                initializeAIThumbnails();
+                
+            } catch (error) {
+                console.error('Error loading projects:', error);
+            }
+        }
+
+        async function initializeAIThumbnails() {
+            const prompts = [
+                "An old TV static effect with mysterious shapes emerging",
+                "A clock frozen in time in an empty room",
+                "Impossible architecture from dreams with twisted staircases",
+                "Static waves and mysterious radio equipment",
+                "Abandoned virtual plaza with digital decay",
+                "Empty subway platform at 3AM",
+                "Recursive hallways with mirrors",
+                "Corrupted digital landscape with glitch effects",
+                "Abstract void space with mysterious geometry"
+            ];
+            for (let i = 4; i <= 12; i++) {
+                const thumbnail = document.getElementById(`thumbnail${i}`);
+                if (thumbnail) {
+                    const imageUrl = await getAIImage(prompts[i - 4]);
+                    if (imageUrl) {
+                        thumbnail.style.backgroundImage = `url('${imageUrl}')`;
+                    }
+                }
+            }
+        }
+
         function handleMouseMove(e) {
             const rect = e.currentTarget.getBoundingClientRect();
             const x = e.clientX - rect.left;
@@ -310,76 +548,11 @@
             });
         }
 
-        async function loadUserProjects() { 
-            try { 
-                const projectsContainer = document.getElementById('projects-container'); 
-                const response = await fetch('/api/v1/users/abandonedmuse/projects?first=12&posted=true'); 
-                if (!response.ok) throw new Error(`Failed to fetch projects: ${response.status}`); 
-                const data = await response.json(); 
-                if (!data.projects || !data.projects.data) { 
-                    projectsContainer.innerHTML = '<p>No projects found.</p>'; 
-                    return; 
-                } 
-                projectsContainer.innerHTML = ''; 
-                let projectsDisplayed = 0; 
-                const maxProjectsToShow = 12; 
-                for (const projectData of data.projects.data) { 
-                    const project = projectData.project; 
-                    const site = projectData.site; 
-                    if (project.posted && project.created_by.username === 'abandonedmuse') { 
-                        const issueNumber = projectsDisplayed + 1;
-                        const projectLink = `https://websim.ai/p/${project.id}`;
-                        const issueTitle = project.title || `Issue ${issueNumber}`;
-                        const thumbnailUrl = site && site.id ? `https://images.websim.ai/v1/site/${site.id}/600` : 'https://myspace.com/images/default_project_thumbnail.png';
-
-                        const issueCardLink = document.createElement('a');
-                        issueCardLink.href = projectLink;
-                        issueCardLink.className = 'issue-link';
-
-                        const issueCard = document.createElement('div');
-                        issueCard.className = 'issue-card';
-                        issueCard.style.background = 'radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))';
-                        issueCard.onmousemove = handleMouseMove;
-                        issueCard.onmouseleave = handleMouseLeave;
-
-                        const thumbnailDiv = document.createElement('div');
-                        thumbnailDiv.className = 'thumbnail';
-                        thumbnailDiv.innerHTML = `<img src="${thumbnailUrl}" alt="${issueTitle}">`;
-
-                        const issueTitleElement = document.createElement('h2');
-                        issueTitleElement.className = 'issue-title';
-                        issueTitleElement.textContent = issueTitle;
-
-                        const issueDescription = document.createElement('p');
-                        issueDescription.textContent = project.description || '';
-
-                        const readNowBtn = document.createElement('div');
-                        readNowBtn.className = 'read-now-btn';
-                        readNowBtn.textContent = 'Read Now';
-
-                        issueCard.appendChild(thumbnailDiv);
-                        issueCard.appendChild(issueTitleElement);
-                        issueCard.appendChild(issueDescription);
-                        issueCard.appendChild(readNowBtn);
-
-                        issueCardLink.appendChild(issueCard);
-
-                        projectsContainer.appendChild(issueCardLink); 
-
-                        projectsDisplayed++; 
-                        if (projectsDisplayed >= maxProjectsToShow) break; 
-                    } 
-                } 
-                if (projectsContainer.children.length === 0) { 
-                    projectsContainer.innerHTML = '<p>No projects found.</p>'; 
-                } 
-            } catch (error) { 
-                console.error('Error loading projects:', error); 
-                document.getElementById('projects-container').innerHTML = '<p>Error loading projects. Please try again later.</p>'; 
-            } 
+        async function initializeThumbnails() {
+            await loadUserProjects();
         }
 
-        loadUserProjects();
+        initializeThumbnails();
     </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
