@@ -1,345 +1,347 @@
-<html><head><base href="."> 
-<meta charset="UTF-8">
-<title>Liminal Times - Archive</title>
-<style>
-    body {
-        background: #0a0a0a;
-        color: #e0e0e0;
-        font-family: 'Raleway', sans-serif;
-        margin: 0;
-        padding: 0;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .container {
-        max-width: 1200px;
-        margin: 2rem auto;
-        padding: 1rem;
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    header {
-        text-align: center;
-        margin-bottom: 4rem;
-        position: relative;
-        width: 100%;
-        padding: 2rem 1rem;
-        background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
-    }
-
-    h1 {
-        font-size: clamp(2rem, 5vw, 3.5rem);
-        margin: 0;
-        color: #87CEEB;
-        text-shadow: 
-            0.02em 0 0 rgba(255,0,0,0.75),
-            -0.02em 0 0 rgba(0,255,0,0.75),
-            0 0.02em 0 rgba(0,0,255,0.75);
-        animation: glitch 2s infinite;
-        font-family: 'Raleway', sans-serif;
-    }
-
-    @keyframes glitch {
-        0% {
-            text-shadow: 
-                0.02em 0 0 rgba(255,0,0,0.75),
-                -0.02em 0 0 rgba(0,255,0,0.75),
-                0 0.02em 0 rgba(0,0,255,0.75);
-        }
-        2% {
-            text-shadow: 
-                0.03em 0 0 rgba(255,0,0,0.75),
-                -0.03em 0 0 rgba(0,255,0,0.75),
-                0 0.03em 0 rgba(0,0,255,0.75);
-        }
-        4% {
-            text-shadow: 
-                -0.03em 0 0 rgba(255,0,0,0.75),
-                0.03em 0 0 rgba(0,255,0,0.75),
-                0 -0.03em 0 rgba(0,0,255,0.75);
-        }
-        6% {
-            text-shadow: 
-                0.02em 0 0 rgba(255,0,0,0.75),
-                -0.02em 0 0 rgba(0,255,0,0.75),
-                0 0.02em 0 rgba(0,0,255,0.75);
-        }
-    }
-
-    .issues-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 2rem;
-        padding: 1rem;
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    .issue-card {
-        height: 400px; 
-        width: 100%;
-        box-sizing: border-box;
-        padding: 1.5rem;
-        display: flex;
-        flex-direction: column;
-        position: relative;
-        animation: rainbowBorder 5s linear infinite;
-        background: rgba(30, 30, 30, 0.8);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 15px;
-        transition: all 0.5s;
-        overflow: hidden;
-    }
-
-    @keyframes rainbowBorder {
-        0% { box-shadow: 0 0 15px rgba(255, 0, 0, 0.5); }
-        16.666% { box-shadow: 0 0 15px rgba(255, 165, 0, 0.5); }
-        33.333% { box-shadow: 0 0 15px rgba(255, 255, 0, 0.5); }
-        50% { box-shadow: 0 0 15px rgba(0, 255, 0, 0.5); }
-        66.666% { box-shadow: 0 0 15px rgba(0, 0, 255, 0.5); }
-        83.333% { box-shadow: 0 0 15px rgba(238, 130, 238, 0.5); }
-        100% { box-shadow: 0 0 15px rgba(255, 0, 0, 0.5); }
-    }
-
-    .thumbnail {
-        width: 100%;
-        height: 200px;
-        margin-bottom: 1rem;
-        background-size: cover;
-        background-position: center;
-        border-radius: 10px;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .thumbnail::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: linear-gradient(
-            to bottom,
-            rgba(0,0,0,0.2),
-            rgba(0,0,0,0.4)
-        );
-        pointer-events: none;
-    }
-
-    .thumbnail::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: repeating-linear-gradient(
-            0deg,
-            rgba(0, 0, 0, 0.15),
-            rgba(0, 0, 0, 0.15) 1px,
-            transparent 1px,
-            transparent 2px
-        );
-        pointer-events: none;
-        animation: scanline 10s linear infinite;
-    }
-
-    @keyframes scanline {
-        0% {
-            transform: translateY(-100%);
-        }
-        100% {
-            transform: translateY(100%);
-        }
-    }
-
-    .issue-card:hover {
-        transform: rotateX(10deg) rotateY(-10deg) translateZ(30px);
-        box-shadow: -20px 20px 30px rgba(0, 0, 0, 0.5);
-    }
-
-    .issue-card:hover .thumbnail::after {
-        background: linear-gradient(
-            45deg, 
-            rgba(255,0,0,0.2), 
-            rgba(255,255,0,0.2), 
-            rgba(0,255,0,0.2), 
-            rgba(0,0,255,0.2), 
-            rgba(255,0,0,0.2)
-        );
-        background-size: 400% 400%;
-        animation: hoverGradient 3s linear infinite;
-    }
-
-    @keyframes hoverGradient {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
-    }
-
-    .issue-title {
-        font-size: clamp(1.2rem, 3vw, 1.5rem);
-        margin-bottom: 1rem;
-        background: linear-gradient(45deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
-        background-size: 400% 400%;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        animation: rainbowText 8s ease infinite;
-    }
-
-    .subtitle {
-        font-size: clamp(1rem, 3vw, 1.2rem);
-        margin-top: 1rem;
-        background: linear-gradient(45deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
-        background-size: 400% 400%;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        animation: rainbowText 8s ease infinite;
-    }
-
-    @keyframes rainbowText {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }  
-    }
-
-    body {
-        background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
-        background-size: 400% 400%;
-        animation: gradientShift 15s ease infinite;
-    }
-
-    @keyframes gradientShift {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
-    }
-
-    .coming-soon {
-        opacity: 0.6;
-        pointer-events: none;
-    }
-
-    .read-now-btn {
-        background: linear-gradient(45deg, #ff006e, #3a86ff);
-        color: white;
-        padding: 10px 20px;
-        border: none;
-        border-radius: 25px;
-        font-family: 'Raleway', sans-serif;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        margin-top: auto;
-        text-align: center;
-        text-decoration: none;
-        position: relative;
-        overflow: hidden;
-        animation: buttonRainbow 8s linear infinite;
-    }
-
-    @keyframes buttonRainbow {
-        0% { background: linear-gradient(45deg, #ff0000, #ff3300); }
-        10% { background: linear-gradient(45deg, #ff3300, #ff6600); }  
-        20% { background: linear-gradient(45deg, #ff6600, #ffff00); }
-        30% { background: linear-gradient(45deg, #ffff00, #66ff00); }
-        40% { background: linear-gradient(45deg, #66ff00, #00ff00); }
-        50% { background: linear-gradient(45deg, #00ff00, #00ffff); }
-        60% { background: linear-gradient(45deg, #00ffff, #0066ff); }
-        70% { background: linear-gradient(45deg, #0066ff, #0000ff); }
-        80% { background: linear-gradient(45deg, #0000ff, #6600ff); }
-        90% { background: linear-gradient(45deg, #6600ff, #ff00ff); }
-        100% { background: linear-gradient(45deg, #ff00ff, #ff0000); }
-    }
-
-    .read-now-btn::before {
-        content: '';
-        position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: linear-gradient(
-            45deg,
-            transparent,
-            rgba(255, 255, 255, 0.4),
-            transparent
-        );
-        transform: rotate(45deg);
-        animation: shine 2s infinite;
-    }
-
-    @keyframes shine {
-        0% { transform: translateX(-100%) rotate(45deg); }
-        100% { transform: translateX(100%) rotate(45deg); }
-    }
-
-    .read-now-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-    }
-
-    .coming-soon .read-now-btn {
-        opacity: 0.5;
-        filter: grayscale(50%);
-        cursor: not-allowed;
-    }
-
-    .issue-card p {
-        color: #e0e0e0;
-    }
-
-    .issue-link {
-        text-decoration: none;
-    }
-
-    @media screen and (max-width: 768px) {
-        .issues-grid {
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-            padding: 1rem;
-        }
-
-        .issue-card {
-            height: 400px; 
-            padding: 1rem;
-        }
-    }
-
-    @media screen and (max-width: 480px) {
-        .issues-grid {
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
-        }
-
-        .issue-card {
-            height: 400px; 
+<html>
+<head>
+    <base href="."> 
+    <meta charset="UTF-8">
+    <title>Liminal Times - Archive</title>
+    <style>
+        body {
+            background: #0a0a0a;
+            color: #e0e0e0;
+            font-family: 'Raleway', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .container {
-            padding: 0.5rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 1rem;
+            width: 100%;
+            box-sizing: border-box;
         }
 
         header {
-            padding: 1.5rem 0.5rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            width: 100%;
+            padding: 2rem 1rem;
+            background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin: 0;
+            color: #87CEEB;
+            text-shadow: 
+                0.02em 0 0 rgba(255,0,0,0.75),
+                -0.02em 0 0 rgba(0,255,0,0.75),
+                0 0.02em 0 rgba(0,0,255,0.75);
+            animation: glitch 2s infinite;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        @keyframes glitch {
+            0% {
+                text-shadow: 
+                    0.02em 0 0 rgba(255,0,0,0.75),
+                    -0.02em 0 0 rgba(0,255,0,0.75),
+                    0 0.02em 0 rgba(0,0,255,0.75);
+            }
+            2% {
+                text-shadow: 
+                    0.03em 0 0 rgba(255,0,0,0.75),
+                    -0.03em 0 0 rgba(0,255,0,0.75),
+                    0 0.03em 0 rgba(0,0,255,0.75);
+            }
+            4% {
+                text-shadow: 
+                    -0.03em 0 0 rgba(255,0,0,0.75),
+                    0.03em 0 0 rgba(0,255,0,0.75),
+                    0 -0.03em 0 rgba(0,0,255,0.75);
+            }
+            6% {
+                text-shadow: 
+                    0.02em 0 0 rgba(255,0,0,0.75),
+                    -0.02em 0 0 rgba(0,255,0,0.75),
+                    0 0.02em 0 rgba(0,0,255,0.75);
+            }
+        }
+
+        .issues-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 1rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .issue-card {
+            height: 400px; 
+            width: 100%;
+            box-sizing: border-box;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            animation: rainbowBorder 5s linear infinite;
+            background: rgba(30, 30, 30, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            transition: all 0.5s;
+            overflow: hidden;
+        }
+
+        @keyframes rainbowBorder {
+            0% { box-shadow: 0 0 15px rgba(255, 0, 0, 0.5); }
+            16.666% { box-shadow: 0 0 15px rgba(255, 165, 0, 0.5); }
+            33.333% { box-shadow: 0 0 15px rgba(255, 255, 0, 0.5); }
+            50% { box-shadow: 0 0 15px rgba(0, 255, 0, 0.5); }
+            66.666% { box-shadow: 0 0 15px rgba(0, 0, 255, 0.5); }
+            83.333% { box-shadow: 0 0 15px rgba(238, 130, 238, 0.5); }
+            100% { box-shadow: 0 0 15px rgba(255, 0, 0, 0.5); }
+        }
+
+        .thumbnail {
+            width: 100%;
+            height: 200px;
+            margin-bottom: 1rem;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .thumbnail::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(0,0,0,0.2),
+                rgba(0,0,0,0.4)
+            );
+            pointer-events: none;
+        }
+
+        .thumbnail::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            animation: scanline 10s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% {
+                transform: translateY(-100%);
+            }
+            100% {
+                transform: translateY(100%);
+            }
+        }
+
+        .issue-card:hover {
+            transform: rotateX(10deg) rotateY(-10deg) translateZ(30px);
+            box-shadow: -20px 20px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .issue-card:hover .thumbnail::after {
+            background: linear-gradient(
+                45deg, 
+                rgba(255,0,0,0.2), 
+                rgba(255,255,0,0.2), 
+                rgba(0,255,0,0.2), 
+                rgba(0,0,255,0.2), 
+                rgba(255,0,0,0.2)
+            );
+            background-size: 400% 400%;
+            animation: hoverGradient 3s linear infinite;
+        }
+
+        @keyframes hoverGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .issue-title {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbowText 8s ease infinite;
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            margin-top: 1rem;
+            background: linear-gradient(45deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbowText 8s ease infinite;
+        }
+
+        @keyframes rainbowText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }  
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .coming-soon {
+            opacity: 0.6;
+            pointer-events: none;
         }
 
         .read-now-btn {
-            padding: 8px 16px;
-            font-size: 0.9rem;
+            background: linear-gradient(45deg, #ff006e, #3a86ff);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Raleway', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: auto;
+            text-align: center;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            animation: buttonRainbow 8s linear infinite;
         }
 
-        p {
-            font-size: 0.9rem;
+        @keyframes buttonRainbow {
+            0% { background: linear-gradient(45deg, #ff0000, #ff3300); }
+            10% { background: linear-gradient(45deg, #ff3300, #ff6600); }  
+            20% { background: linear-gradient(45deg, #ff6600, #ffff00); }
+            30% { background: linear-gradient(45deg, #ffff00, #66ff00); }
+            40% { background: linear-gradient(45deg, #66ff00, #00ff00); }
+            50% { background: linear-gradient(45deg, #00ff00, #00ffff); }
+            60% { background: linear-gradient(45deg, #00ffff, #0066ff); }
+            70% { background: linear-gradient(45deg, #0066ff, #0000ff); }
+            80% { background: linear-gradient(45deg, #0000ff, #6600ff); }
+            90% { background: linear-gradient(45deg, #6600ff, #ff00ff); }
+            100% { background: linear-gradient(45deg, #ff00ff, #ff0000); }
         }
-    }
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&amp;display=swap" rel="stylesheet">
+
+        .read-now-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            transform: rotate(45deg);
+            animation: shine 2s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .read-now-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .coming-soon .read-now-btn {
+            opacity: 0.5;
+            filter: grayscale(50%);
+            cursor: not-allowed;
+        }
+
+        .issue-card p {
+            color: #e0e0e0;
+        }
+
+        .issue-link {
+            text-decoration: none;
+        }
+
+        @media screen and (max-width: 768px) {
+            .issues-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 1.5rem;
+                padding: 1rem;
+            }
+
+            .issue-card {
+                height: 400px; 
+                padding: 1rem;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .issues-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .issue-card {
+                height: 400px; 
+            }
+
+            .container {
+                padding: 0.5rem;
+            }
+
+            header {
+                padding: 1.5rem 0.5rem;
+            }
+
+            .read-now-btn {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+
+            p {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&amp;display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
@@ -349,7 +351,7 @@
 
     <div class="container">
         <div class="issues-grid">
-            <a href="https://websim.ai/@abandonedmuse/liminaltimes1" class="issue-link">
+            <a href="https://liminaltimes1.on.websim.ai" class="issue-link">
                 <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
                     <div class="thumbnail" style="background-image: url('thumbnail1.png')"></div>
                     <h2 class="issue-title">Issue 1: Abandoned Places</h2>
@@ -358,7 +360,7 @@
                 </div>
             </a>
 
-            <a href="https://websim.ai/@abandonedmuse/liminaltimes2" class="issue-link">
+            <a href="https://liminaltimes2.on.websim.ai" class="issue-link">
                 <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
                     <div class="thumbnail" style="background-image: url('thumbnail2.png')"></div>
                     <h2 class="issue-title">Issue 2: Liminality</h2>
@@ -367,7 +369,7 @@
                 </div>
             </a>
 
-            <a href="https://websim.ai/@abandonedmuse/liminaltimes3" class="issue-link">
+            <a href="https://liminaltimes3.on.websim.ai" class="issue-link">
                 <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
                     <div class="thumbnail" style="background-image: url('thumbnail3.png')"></div>
                     <h2 class="issue-title">Issue 3: Digital Liminality</h2>
@@ -376,7 +378,7 @@
                 </div>
             </a>
 
-            <a href="https://websim.ai/@abandonedmuse/liminaltimes4" class="issue-link">
+            <a href="https://liminaltimes4.on.websim.ai" class="issue-link">
                 <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
                     <div class="thumbnail" style="background-image: url('thumbnail4.png')"></div>
                     <h2 class="issue-title">Issue 4: Lost Media</h2>
@@ -385,78 +387,94 @@
                 </div>
             </a>
 
-            <div class="https://websim.ai/@abandonedmuse/liminaltimes5" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                <div class="thumbnail" style="background-image: url('thumbnail5.png')"></div>
-                <h2 class="issue-title">Issue 5: Temporal Spaces</h2>
-                <p>Exploring the spaces where time seems to stand still...</p>
-                <div class="read-now-btn">Coming Soon</div>
-            </div>
+            <a href="https://liminaltimes5.on.websim.ai" class="issue-link coming-soon">
+              <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
+                  <div class="thumbnail" style="background-image: url('thumbnail5.png')"></div>
+                  <h2 class="issue-title">Issue 5: Temporal Spaces</h2>
+                  <p>Exploring the spaces where time seems to stand still...</p>
+                  <div class="read-now-btn">Coming Soon</div>
+              </div>
+            </a>
 
-            <div class="https://websim.ai/@abandonedmuse/liminaltimes6" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                <div class="thumbnail" style="background-image: url('thumbnail6.png')"></div>
-                <h2 class="issue-title">Issue 6: Dream Architecture</h2>
-                <p>Walking through the impossible structures of our dreams...</p>
-                <div class="read-now-btn">Coming Soon</div>
-            </div>
+            <a href="https://liminaltimes6.on.websim.ai" class="issue-link coming-soon">
+              <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
+                  <div class="thumbnail" style="background-image: url('thumbnail6.png')"></div>
+                  <h2 class="issue-title">Issue 6: Dream Architecture</h2>
+                  <p>Walking through the impossible structures of our dreams...</p>
+                  <div class="read-now-btn">Coming Soon</div>
+              </div>
+            </a>
 
-            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                <div class="thumbnail" style="background-image: url('thumbnail7.png')"></div>
-                <h2 class="issue-title">Issue 7: Lost Frequencies</h2>
-                <p>Tuning into the static between radio stations...</p>
-                <div class="read-now-btn">Coming Soon</div>
-            </div>
+            <a href="https://liminaltimes7.on.websim.ai" class="issue-link coming-soon">
+              <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
+                  <div class="thumbnail" style="background-image: url('thumbnail7.png')"></div>
+                  <h2 class="issue-title">Issue 7: Lost Frequencies</h2>
+                  <p>Tuning into the static between radio stations...</p>
+                  <div class="read-now-btn">Coming Soon</div>
+              </div>
+            </a>
 
-            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                <div class="thumbnail" style="background-image: url('thumbnail8.png')"></div>
-                <h2 class="issue-title">Issue 8: Virtual Ruins</h2>
-                <p>Discovering abandoned digital landscapes...</p>
-                <div class="read-now-btn">Coming Soon</div>
-            </div>
+            <a href="https://liminaltimes8.on.websim.ai" class="issue-link coming-soon">
+              <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
+                  <div class="thumbnail" style="background-image: url('thumbnail8.png')"></div>
+                  <h2 class="issue-title">Issue 8: Virtual Ruins</h2>
+                  <p>Discovering abandoned digital landscapes...</p>
+                  <div class="read-now-btn">Coming Soon</div>
+              </div>
+            </a>
 
-            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                <div class="thumbnail" style="background-image: url('thumbnail9.png')"></div>
-                <h2 class="issue-title">Issue 9: Midnight Transit</h2>
-                <p>Journeys through empty stations and endless night rides...</p>
-                <div class="read-now-btn">Coming Soon</div>
-            </div>
+            <a href="https://liminaltimes9.on.websim.ai" class="issue-link coming-soon">
+              <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
+                  <div class="thumbnail" style="background-image: url('thumbnail9.png')"></div>
+                  <h2 class="issue-title">Issue 9: Midnight Transit</h2>
+                  <p>Journeys through empty stations and endless night rides...</p>
+                  <div class="read-now-btn">Coming Soon</div>
+              </div>
+            </a>
 
-            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                <div class="thumbnail" style="background-image: url('thumbnail10.png')"></div>
-                <h2 class="issue-title">Issue 10: Memory Loops</h2>
-                <p>Exploring the spaces where memories repeat endlessly...</p>
-                <div class="read-now-btn">Coming Soon</div>
-            </div>
+            <a href="https://liminaltimes10.on.websim.ai" class="issue-link coming-soon">
+              <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
+                  <div class="thumbnail" style="background-image: url('thumbnail10.png')"></div>
+                  <h2 class="issue-title">Issue 10: Memory Loops</h2>
+                  <p>Exploring the spaces where memories repeat endlessly...</p>
+                  <div class="read-now-btn">Coming Soon</div>
+              </div>
+            </a>
 
-            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                <div class="thumbnail" style="background-image: url('thumbnail11.png')"></div>
-                <h2 class="issue-title">Issue 11: Digital Decay</h2>
-                <p>Witnessing the erosion of virtual spaces...</p>
-                <div class="read-now-btn">Coming Soon</div>
-            </div>
+            <a href="https://liminaltimes11.on.websim.ai" class="issue-link coming-soon">
+              <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
+                  <div class="thumbnail" style="background-image: url('thumbnail11.png')"></div>
+                  <h2 class="issue-title">Issue 11: Digital Decay</h2>
+                  <p>Witnessing the erosion of virtual spaces...</p>
+                  <div class="read-now-btn">Coming Soon</div>
+              </div>
+            </a>
 
-            <div class="issue-card coming-soon" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
-                <div class="thumbnail" style="background-image: url('thumbnail12.png')"></div>
-                <h2 class="issue-title">Issue 12: The Void</h2>
-                <p>Peering into the spaces between spaces...</p>
-                <div class="read-now-btn">Coming Soon</div>
-            </div>
+            <a href="https://liminaltimes12.on.websim.ai" class="issue-link coming-soon">
+              <div class="issue-card" style="background: radial-gradient(circle at var(--x) var(--y), rgba(40, 40, 40, 0.8), rgba(30, 30, 30, 0.8))" onmousemove="handleMouseMove(event)" onmouseleave="handleMouseLeave()">
+                  <div class="thumbnail" style="background-image: url('thumbnail12.png')"></div>
+                  <h2 class="issue-title">Issue 12: The Void</h2>
+                  <p>Peering into the spaces between spaces...</p>
+                  <div class="read-now-btn">Coming Soon</div>
+              </div>
+            </a>
         </div>
     </div>
 
     <script>
-function handleMouseMove(e) {
-  const rect = e.currentTarget.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  e.currentTarget.style.setProperty('--x', `${x}px`);
-  e.currentTarget.style.setProperty('--y', `${y}px`);
-}
-function handleMouseLeave() {
-  document.querySelectorAll('.issue-card').forEach(card => {
-    card.style.removeProperty('--x');
-    card.style.removeProperty('--y');
-  });
-}
+        function handleMouseMove(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            e.currentTarget.style.setProperty('--x', `${x}px`);
+            e.currentTarget.style.setProperty('--y', `${y}px`);
+        }
+        function handleMouseLeave() {
+            document.querySelectorAll('.issue-card').forEach(card => {
+                card.style.removeProperty('--x');
+                card.style.removeProperty('--y');
+            });
+        }
     </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
